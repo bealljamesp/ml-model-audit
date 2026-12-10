@@ -225,3 +225,6 @@ __marimo__/
 # data
 data/raw/
 data/processed/
+
+# images
+*.png
