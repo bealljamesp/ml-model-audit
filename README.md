@@ -27,8 +27,8 @@ Each item is marked built, partial, or not started. An item goes on a resume onl
 
 | # | Item | Status |
 |---|------|--------|
-| 1 | Repo scaffold, pytest runs | built (scaffold committed; pytest passes) |
-| 2 | Synthetic generator, ground-truth file, reproducibility tests | built (recovery checked across 1,000 seeds) |
+| 1 | Repo scaffold, pytest runs | Built (scaffold committed; pytest passes) |
+| 2 | Synthetic generator, ground-truth file, reproducibility tests | Built (recovery checked across 1,000 seeds) |
 | 3 | Linear regression models (scikit-learn) | Built and tested |
 | 4 | Logistic regression models | Built and tested |
 | 5 | Evaluation: CV, ROC/AUC, precision/recall, calibration, tuning | In progress |
