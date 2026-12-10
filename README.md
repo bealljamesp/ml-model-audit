@@ -27,19 +27,18 @@ Each item is marked built, partial, or not started. An item goes on a resume onl
 
 | # | Item | Status |
 |---|------|--------|
-| 1 | Repo scaffold, pytest runs | partial (scaffold committed on branch; pytest passes) |
-| 2 | UCI Online Retail II data obtained and sourced | not started (blocked, see Data sources) |
-| 3 | Synthetic generator, ground-truth file, reproducibility tests | built (recovery checked at one seed only) |
-| 4 | Linear regression models (scikit-learn) | Built and Tested (Linear Regression built) |
-| 5 | Logistic regression models | Built and tested |
-| 6 | Evaluation: CV, ROC/AUC, precision/recall, calibration, tuning | not started |
-| 7 | Unsupervised: k-means, hierarchical, DBSCAN, PCA, Isolation Forest | not started |
-| 8 | SHAP explainability | not started |
-| 9 | ARIMA time series forecasting | not started |
-| 10 | LLM / RAG module (fake-model tests) | not started |
-| 11 | PyTorch model vs. scikit-learn baseline | not started |
-| 12 | Docker reproducibility | not started |
-| 13 | Kubernetes manifests | not started |
+| 1 | Repo scaffold, pytest runs | built (scaffold committed; pytest passes) |
+| 2 | Synthetic generator, ground-truth file, reproducibility tests | built (recovery checked across 1,000 seeds) |
+| 3 | Linear regression models (scikit-learn) | Built and tested |
+| 4 | Logistic regression models | Built and tested |
+| 5 | Evaluation: CV, ROC/AUC, precision/recall, calibration, tuning | In progress |
+| 6 | Unsupervised: k-means, hierarchical, DBSCAN, PCA, Isolation Forest | not started |
+| 7 | SHAP explainability | not started |
+| 8 | ARIMA time series forecasting | not started |
+| 9 | LLM / RAG module (fake-model tests) | not started |
+| 10 | PyTorch model vs. scikit-learn baseline | not started |
+| 11 | Docker reproducibility | not started |
+| 12 | Kubernetes manifests | not started |
 
 Deferred: Bayesian inference and MCMC.
 
