@@ -30,15 +30,16 @@ Each item is marked built, partial, or not started. An item goes on a resume onl
 | 1 | Repo scaffold, pytest runs | partial (scaffold committed on branch; pytest passes) |
 | 2 | UCI Online Retail II data obtained and sourced | not started (blocked, see Data sources) |
 | 3 | Synthetic generator, ground-truth file, reproducibility tests | built (recovery checked at one seed only) |
-| 4 | Supervised models (scikit-learn) | In Progress (Linear Regression built) |
-| 5 | Evaluation: CV, ROC/AUC, precision/recall, calibration, tuning | not started |
-| 6 | Unsupervised: k-means, hierarchical, DBSCAN, PCA, Isolation Forest | not started |
-| 7 | SHAP explainability | not started |
-| 8 | ARIMA time series forecasting | not started |
-| 9 | LLM / RAG module (fake-model tests) | not started |
-| 10 | PyTorch model vs. scikit-learn baseline | not started |
-| 11 | Docker reproducibility | not started |
-| 12 | Kubernetes manifests | not started |
+| 4 | Linear regression models (scikit-learn) | Built and Tested (Linear Regression built) |
+| 5 | Logistic regression models | Built and tested |
+| 6 | Evaluation: CV, ROC/AUC, precision/recall, calibration, tuning | not started |
+| 7 | Unsupervised: k-means, hierarchical, DBSCAN, PCA, Isolation Forest | not started |
+| 8 | SHAP explainability | not started |
+| 9 | ARIMA time series forecasting | not started |
+| 10 | LLM / RAG module (fake-model tests) | not started |
+| 11 | PyTorch model vs. scikit-learn baseline | not started |
+| 12 | Docker reproducibility | not started |
+| 13 | Kubernetes manifests | not started |
 
 Deferred: Bayesian inference and MCMC.
 
@@ -81,3 +82,8 @@ Observed:
 Mean slope: 2.0007, sd: 0.0279
 Mean intercept: 4.9945, sd: 0.1610
 Mean R^2: 0.9694, sd: 0.0075
+
+- Logistic regression (synthetic, planted slope 1.0, intercept -5.0):
+
+200 rows, 1,000 seeds: slope mean 1.028 (sd 0.146), intercept mean -5.14 (sd 0.781). Small upward bias in the slope.
+2,000 rows, 1,000 seeds: slope mean 1.005 (sd 0.043), intercept mean -5.02 (sd 0.225). Bias shrinks as n grows.
