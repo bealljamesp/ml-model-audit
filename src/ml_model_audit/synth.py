@@ -21,6 +21,10 @@ X_HIGH = 10
 PLANTED_SLOPE = 2.0
 PLANTED_INTERCEPT = 5.0
 
+# planted effect: logit(p) = PLANTED_LOGIT_SLOPE * x + PLANTED_LOGIT_INTERCEPT
+PLANTED_LOGIT_INTERCEPT = -5.0
+PLANTED_LOGIT_SLOPE = 1.0
+
 # noise: random scatter for y. NOISE_STD controls the standard deviation of the noise
 NOISE_STD = 1.0
 
@@ -40,6 +44,27 @@ def generate(
     noise = rng.normal(loc=0.0, scale=noise_std, size=n_rows)
     y = slope * x + intercept + noise
     return x, y
+
+
+def sigmoid(z):
+    return 1.0 / (1.0 + np.exp(-z))
+
+
+def generate_binary(
+    seed=SEED,
+    n_rows=N_ROWS,
+    x_low=X_LOW,
+    x_high=X_HIGH,
+    logit_slope=PLANTED_LOGIT_SLOPE,
+    logit_intercept=PLANTED_LOGIT_INTERCEPT,
+):
+    """return x and y arrays with planted logistic effect"""
+    rng = np.random.default_rng(seed)
+    x = rng.uniform(x_low, x_high, size=n_rows)
+    logit_p = logit_slope * x + logit_intercept
+    p = sigmoid(logit_p)
+    y = rng.binomial(1, p)
+    return x, p, y
 
 
 import json
