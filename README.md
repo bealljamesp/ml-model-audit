@@ -11,7 +11,7 @@
 1. Repo scaffold, README, tests run under pytest.
 2. Synthetic data generator with a fixed seed, planted effects, and a ground-truth file. Tests check that reruns match and that the planted effects are present.
 3. Supervised linear and logistic regression with scikit-learn
-4. Evaluation: cross-validation, ROC/AUC, precision/recall, calibration, hyperparameter tuning. Report what the models recovered and what they missed against the ground truth.
+4. Evaluation: ROC/AUC, precision/recall, calibration, cross-validation, hyperparameter tuning. Report what the models recovered and what they missed against the ground truth.
 5. Unsupervised learning: k-means, hierarchical, DBSCAN, PCA, Isolation Forest.
 6. Explainability with SHAP.
 7. Time series ARIMA forecasting.
