@@ -228,3 +228,8 @@ data/processed/
 
 # images
 *.png
+
+# MS
+*.docx
+*.xlsx
+*.pptx
