@@ -9,17 +9,17 @@
 ## Planned steps
 
 1. Repo scaffold, README, tests run under pytest.
-2. Obtain the UCI Online Retail II file and document its source.
-3. Synthetic data generator with a fixed seed, planted effects, and a ground-truth file. Tests check that reruns match and that the planted effects are present.
-4. Supervised learning with scikit-learn: linear and logistic regression, decision trees, random forests, gradient boosting, SVMs, k-nearest neighbors.
-5. Evaluation: cross-validation, ROC/AUC, precision/recall, calibration, hyperparameter tuning. Report what the models recovered and what they missed against the ground truth.
-6. Unsupervised learning: k-means, hierarchical and DBSCAN clustering, PCA, Isolation Forest.
-7. Explainability with SHAP.
-8. Time series forecasting with ARIMA, on the Online Retail II data.
-9. LLM / RAG module: retrieval over a small local document set, with the LLM call behind an interface so tests use a fake model.
-10. Small PyTorch model (recommended framework: PyTorch), compared against a scikit-learn baseline on the same split.
-11. Docker image for reproducibility.
-12. Kubernetes manifests (validated, not deployed to a cluster).
+2. Synthetic data generator with a fixed seed, planted effects, and a ground-truth file. Tests check that reruns match and that the planted effects are present.
+3. Supervised linear and logistic regression with scikit-learn
+4. Evaluation: cross-validation, ROC/AUC, precision/recall, calibration, hyperparameter tuning. Report what the models recovered and what they missed against the ground truth.
+5. Unsupervised learning: k-means, hierarchical, DBSCAN, PCA, Isolation Forest.
+6. Explainability with SHAP.
+7. Time series ARIMA forecasting.
+8. LLM / RAG module: retrieval over a small local document set, with the LLM call behind an interface so tests use a fake model.
+9. PyTorch compared to scikit-learn.
+10. Docker image for reproducibility.
+11. Kubernetes manifests (validated, not deployed to a cluster).
+- Double Check: Decision trees, random forests, gradient boosting, SVMs, k-nearest neighbors.
 
 ## Status
 
@@ -29,16 +29,15 @@ Each item is marked built, partial, or not started. An item goes on a resume onl
 |---|------|--------|
 | 1 | Repo scaffold, pytest runs | Built (scaffold committed; pytest passes) |
 | 2 | Synthetic generator, ground-truth file, reproducibility tests | Built (recovery checked across 1,000 seeds) |
-| 3 | Linear regression models (scikit-learn) | Built and tested |
-| 4 | Logistic regression models | Built and tested |
-| 5 | Evaluation: CV, ROC/AUC, precision/recall, calibration, tuning | In progress |
-| 6 | Unsupervised: k-means, hierarchical, DBSCAN, PCA, Isolation Forest | not started |
-| 7 | SHAP explainability | not started |
-| 8 | ARIMA time series forecasting | not started |
-| 9 | LLM / RAG module (fake-model tests) | not started |
-| 10 | PyTorch model vs. scikit-learn baseline | not started |
-| 11 | Docker reproducibility | not started |
-| 12 | Kubernetes manifests | not started |
+| 3 | Linear and logistic regression models (scikit-learn) | Built and tested |
+| 4 | Evaluation: CV, ROC/AUC, precision/recall, calibration, tuning | In progress |
+| 5 | Unsupervised: k-means, hierarchical, DBSCAN, PCA, Isolation Forest | not started |
+| 6 | SHAP explainability | not started |
+| 7 | ARIMA time series forecasting | not started |
+| 8 | LLM / RAG module (fake-model tests) | not started |
+| 9 | PyTorch model vs. scikit-learn baseline | not started |
+| 10 | Docker reproducibility | not started |
+| 11 | Kubernetes manifests | not started |
 
 Deferred: Bayesian inference and MCMC.
 

@@ -1,3 +1,18 @@
+"""Plot one dataset from generate() and one from generate_binary() side by side.
+
+Left: the linear data from generate(), a straight band with noise. Right: the
+0/1 labels from generate_binary() with the true probability curve p in red.
+Both use the default seed (42) and 200 rows.
+
+The script prints nothing. It saves scripts/synth_plots.png and opens a window.
+
+Run from the repo root:
+    PYTHONPATH=src python scripts/plot_synth.py
+
+Output:
+    scripts/synth_plots.png
+"""
+
 import matplotlib.pyplot as plt
 import numpy as np
 

@@ -6,6 +6,10 @@ See multiseed_linear.py for the spread across seeds.
 
 Run from the repo root:
     PYTHONPATH=src python scripts/linear_baseline.py
+
+Output:
+    Slope: 2.0687, intercept: 4.5807
+    test R^2: 0.9690
 """
 
 from sklearn.linear_model import LinearRegression
