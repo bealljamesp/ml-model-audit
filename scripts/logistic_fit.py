@@ -1,3 +1,18 @@
+"""Fit one logistic regression on one synthetic dataset and compare to the planted logit.
+
+Uses the default seed (42) and all 200 rows, with no train/test split. The
+fitted values are close to the planted ones but not exact: one sample of 200
+rows carries sampling noise. C=np.inf turns off the default penalty.
+See logistic_multiseed.py for the spread across seeds.
+
+Run from the repo root:
+    PYTHONPATH=src python scripts/logistic_fit.py
+
+Output from the run:
+    planted slope: 1.0 fitted: 1.277
+    planted intercept: -5.0 fitted: -6.122
+"""
+
 import numpy as np
 from sklearn.linear_model import LogisticRegression
 

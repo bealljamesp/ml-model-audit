@@ -4,10 +4,15 @@ Each seed produces a fresh dataset, which is split 75/25 with a fixed split
 seed, then fit with LinearRegression. Prints the mean and spread of the slope,
 intercept, and test R^2 across seeds.
 
+Exploratory. The results are recorded in the README, not used by the package.
+
 Run from the repo root:
     PYTHONPATH=src python scripts/multiseed_linear.py
 
-Exploratory. The results are recorded in the README, not used by the package.
+Output:
+    Mean slope: 2.0007, sd: 0.0279
+    Mean intercept: 4.9945, sd: 0.1610
+    Mean R^2: 0.9694, sd: 0.0075
 """
 
 import numpy as np
