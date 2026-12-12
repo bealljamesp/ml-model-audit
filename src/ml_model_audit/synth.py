@@ -99,3 +99,18 @@ def write_ground_truth(file_path="data/ground_truth.json"):
     file_path.parent.mkdir(parents=True, exist_ok=True)
     file_path.write_text(json.dumps(ground_truth(), indent=4))
     return file_path
+
+
+PLANTED_CENTERS = [(0.0, 0.0), (5.0, 5.0), (0.0, 6.0)]
+CLUSTER_STD = 1.0
+
+
+def generate_clusters(
+    seed=SEED, n_rows=N_ROWS, centers=PLANTED_CENTERS, std=CLUSTER_STD
+):
+    rng = np.random.default_rng(seed)
+    centers = np.asarray(centers)
+    k = len(centers)
+    true_label = rng.integers(0, k, size=n_rows)
+    X = centers[true_label] + rng.normal(0.0, std, size=(n_rows, 2))
+    return X, true_label
