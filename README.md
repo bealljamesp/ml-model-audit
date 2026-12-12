@@ -31,7 +31,7 @@ Each item is marked built, partial, or not started. An item goes on a resume onl
 | 2 | Synthetic generator, ground-truth file, reproducibility tests | Built (recovery checked across 1,000 seeds) |
 | 3 | Linear and logistic regression models (scikit-learn) | Built and tested | 
 | 4 | Evaluation: CV, ROC/AUC, precision/recall, calibration, tuning | Built and tested (tuning shows no difference for C of 0.1 or more) |
-| 5 | Unsupervised: k-means, hierarchical, DBSCAN, PCA, Isolation Forest | not started |
+| 5 | Unsupervised: k-means, DBSCAN, Isolation Forest, hierarchical, PCA | In Progress |
 | 6 | SHAP explainability | not started |
 | 7 | ARIMA time series forecasting | not started |
 | 8 | LLM / RAG module (fake-model tests) | not started |
