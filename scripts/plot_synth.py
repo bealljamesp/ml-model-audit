@@ -9,7 +9,7 @@ The script prints nothing. It saves scripts/synth_plots.png and opens a window.
 Run from the repo root:
     PYTHONPATH=src python scripts/plot_synth.py
 
-Output:
+Save:
     scripts/synth_plots.png
 """
 
