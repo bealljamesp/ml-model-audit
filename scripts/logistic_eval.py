@@ -11,14 +11,17 @@ calibration and log loss can (see logistic_calibration.py). Each point on the RO
 curve is one threshold: x is the false positive rate, y is the true positive rate
 (recall). The gray diagonal is random guessing.
 
+Run from the repo root:
+    PYTHONPATH=src python scripts/logistic_eval.py
+
 Output from the run:
     model AUC: 0.9452
     oracle AUC (true p): 0.9452
     precision: 0.8862
     recall: 0.8583
 
-Run from the repo root:
-    PYTHONPATH=src python scripts/logistic_eval.py
+Save:
+    scripts/logistic_roc.png
 """
 
 import matplotlib.pyplot as plt
