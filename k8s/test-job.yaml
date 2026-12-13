@@ -1,0 +1,36 @@
+# Runs the project's test suite as a one-shot Kubernetes Job.
+# Build the image first:  docker build -t ml-model-audit .
+# Validate without a cluster:  kubectl apply --dry-run=client -f k8s/test-job.yaml
+# Not deployed. The image is local, so a real cluster would need it loaded or pushed
+# to a registry before this Job can start.
+
+# Checked offline: the YAML parses to batch/v1 Job ml-model-audit-tests, image ml-model-audit:latest.
+# Not checked against the Kubernetes schema (needs a cluster or kubeconform).
+
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: ml-model-audit-tests
+  labels:
+    app: ml-model-audit
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 300
+  template:
+    metadata:
+      labels:
+        app: ml-model-audit
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: tests
+          image: ml-model-audit:latest
+          imagePullPolicy: IfNotPresent
+          command: ["pytest"]
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "1Gi"
+            limits:
+              cpu: "1"
+              memory: "2Gi"

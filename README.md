@@ -27,17 +27,17 @@ Each item is marked built, partial, or not started. An item goes on a resume onl
 
 | # | Item | Status |
 |---|------|--------|
-| 1 | Repo scaffold, pytest runs | Built (scaffold committed; pytest passes) |
+| 1 | Repo scaffold, pytest runs | Built |
 | 2 | Synthetic generator, ground-truth file, reproducibility tests | Built (recovery checked across 1,000 seeds) |
-| 3 | Linear and logistic regression models (scikit-learn) | Built and tested | 
-| 4 | Evaluation: CV, ROC/AUC, precision/recall, calibration, tuning | Built and tested (tuning shows no difference for C of 0.1 or more) |
-| 5 | Unsupervised: k-means, hierarchical, DBSCAN, PCA, Isolation Forest | Built and tested (k chosen by silhouette; methods compared on planted clusters) |
-| 6 | SHAP explainability | not started |
-| 7 | ARIMA time series forecasting | not started |
-| 8 | LLM / RAG module (fake-model tests) | not started |
-| 9 | PyTorch model vs. scikit-learn baseline | not started |
-| 10 | Docker reproducibility | not started |
-| 11 | Kubernetes manifests | not started |
+| 3 | Linear and logistic regression models (scikit-learn) | Built and tested |
+| 4 | Evaluation: CV, ROC/AUC, precision/recall, calibration, tuning | Built and tested |
+| 5 | Unsupervised: k-means, hierarchical, DBSCAN, PCA, Isolation Forest | Built and tested |
+| 6 | SHAP explainability | Built and tested (noise feature gets a small share of attribution) |
+| 7 | ARIMA time series forecasting | Built and tested (AR(1) fit; forecast only slightly better than the mean baseline) |
+| 8 | LLM / RAG module (fake-model tests) | Built and tested (TF-IDF retrieval; no real LLM) |
+| 9 | PyTorch model vs. scikit-learn baseline | Built and tested (coefficients match to four decimals) |
+| 10 | Docker reproducibility | Built and tested (pinned requirements; tests and PyTorch script run in the container) |
+| 11 | Kubernetes manifests | Built (YAML validated offline; not deployed; not checked against the schema) |
 
 Deferred: Bayesian inference and MCMC, decision trees, random forests, gradient boosting, SVMs, k-nearest neighbors.
 
@@ -103,3 +103,15 @@ Logistic regression evaluation (2,000 rows, seed 42, 75/25 split unless noted):
 - Isolation Forest (contamination 0.05): flags 10 points, 7 shared with DBSCAN noise; the five most anomalous points are all DBSCAN noise.
 - Hierarchical, k = 3: ward 0.9694, average 0.9856, complete 0.9856, single 0.5012 (single chains through bridge points).
 - PCA on two signal columns plus three noise columns: the first two components explain 0.998 of the variance.
+
+### SHAP (gradient boosting on x plus a noise feature, 2,000 rows):
+- Mean |SHAP|: x 2.62, noise 0.20. The noise share falls as trees get shallower: 0.039 at depth 1, 0.071 at depth 3.
+
+### ARIMA (AR(1), planted phi 0.7, 300 steps, 250 train):
+- Fitted phi 0.6903. 50-step RMSE: ARIMA 1.0547 against 1.0863 for the training-mean baseline.
+
+### PyTorch (one-layer logistic model, standardized x):
+- Slope 0.9788 and intercept -4.8965 from both PyTorch and scikit-learn.
+
+### Docker: image built from pinned requirements (numpy 2.5.5, scikit-learn 1.9.1, torch 2.6.0, and others). 
+- All 12 tests pass in the container. OPENBLAS_CORETYPE=ARMV8 is set because numpy's default BLAS crashed on this ARM host.
