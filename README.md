@@ -23,8 +23,11 @@
 13. Multicollinearity: variance inflation factors on synthetic features with a planted correlation. Show how the correlation inflates standard errors, then fix it by dropping or combining features.
 14. Class imbalance: a rare-event outcome with a known base rate. Compare class weights, resampling, and threshold choice on precision, recall, and calibration.
 15. Bootstrap intervals: percentile bootstrap for coefficients and AUC. Check how often the intervals cover the planted values across seeds.
-16. Missing data: inject missingness at known rates under three mechanisms (MCAR, MAR, MNAR) in the generator. Compare complete-case analysis, mean imputation, and iterative imputation against the planted parameters. Because the mechanism is known, each method's bias can be measured.
-17. Survival analysis: synthetic time-to-event data with a planted hazard and censoring. Kaplan-Meier curves and a Cox proportional hazards model, checked against the planted hazard ratio.
+16. Survival analysis: synthetic time-to-event data with a planted hazard and censoring. Kaplan-Meier curves and a Cox proportional hazards model, checked against the planted hazard ratio.
+
+Optional:
+
+17. Missing data: inject missingness at known rates under three mechanisms (MCAR, MAR, MNAR) in the generator. Compare complete-case analysis, mean imputation, and iterative imputation against the planted parameters. Because the mechanism is known, each method's bias can be measured.
 18. EWMA: exponentially weighted moving average on a series with planted level shifts. Compare with a rolling-window mean, and test it as a drift signal.
 19. GARCH(1,1) (optional, only if targeting market-risk roles): fit to a series with planted volatility clustering and check the recovered parameters.
 
