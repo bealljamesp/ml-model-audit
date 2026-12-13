@@ -2,7 +2,9 @@
 
 **Synthetic-data disclosure:** The synthetic parts of this project are generated, not observed. Generated values come from `src/ml_model_audit/synth.py` with a fixed seed. A few noise columns are generated inside individual scripts, also with fixed seeds. Results on synthetic data depend on those planted assumptions. 
 
-**Purpose:** A portfolio project showing execution of the core concepts of applied ML: supervised and unsupervised learning, evaluation, explainability, time series, reproducibility, and some LLM and deep-learning work. It is a learning and demonstration project, not a production system. 
+**Purpose:** A portfolio project showing execution of the core concepts of applied ML: supervised and unsupervised learning, evaluation, explainability, time series, reproducibility, and some LLM and deep-learning work. It is a learning and demonstration project, not a production system.
+
+**AI assistance:** The scaffold in the first commit was drafted with Claude's help. From the next commit on, I write the code myself, and Claude explains each step and reviews my work. I can explain every line that is committed here.
 
 ## Planned steps
 
@@ -16,7 +18,7 @@
 8. LLM / RAG module: retrieval over a small local document set, with the LLM call behind an interface so tests use a fake model.
 9. PyTorch compared to scikit-learn.
 10. Docker image for reproducibility.
-11. Kubernetes manifests (validated, not deployed to a cluster).
+11. Kubernetes manifests (YAML checked offline, not deployed to a cluster).
 12. Regularization: ridge and lasso versions of linear and logistic regression, compared with the unregularized fit against the planted coefficients. Strength is chosen by cross-validation. Lasso should zero out the planted noise coefficients.
 13. Multicollinearity: variance inflation factors on synthetic features with a planted correlation. Show how the correlation inflates standard errors, then fix it by dropping or combining features.
 14. Class imbalance: a rare-event outcome with a known base rate. Compare class weights, resampling, and threshold choice on precision, recall, and calibration.
@@ -43,7 +45,7 @@ Each item is marked built, partial, or not started. An item goes on a resume onl
 | 8 | LLM / RAG module (fake-model tests) | Built and tested (TF-IDF retrieval; no real LLM) |
 | 9 | PyTorch model vs. scikit-learn baseline | Built and tested (coefficients match to four decimals) |
 | 10 | Docker reproducibility | Built and tested (pinned requirements; tests and PyTorch script run in the container) |
-| 11 | Kubernetes manifests | Built (YAML validated offline; not deployed; not checked against the schema) |
+| 11 | Kubernetes manifests | Built (YAML checked offline; not deployed; not checked against the Kubernetes schema) |
 | 12 | Ridge and lasso regularization | Not started (note: C tuning in item 4 already varies L2 strength) |
 | 13 | Variance inflation factors and collinearity | Not started |
 | 14 | Class imbalance handling | Not started |
@@ -93,12 +95,12 @@ Data generated with x = rng.uniform(0, 10, size=200):
 Slope | 2.000689970672969 | 0.023942543264354205
 Intercept | 4.995850597035213 | 0.13745348130874738
 
-Expected:
-- Slope spread ≈ `1/(sqrt(150)*2.89) 0.028`
+Expected (n = 150):
+- Slope spread ≈ `1/(sqrt(150)*2.89) ≈ 0.028`
 - Intercept spread ≈ `sqrt(1/150 + 25/1250) ≈ 0.163`
 - R2 mean ≈ `0.97`
 
-Observed:
+Observed (1,000 seeds; 200 generated rows split 75/25, so 150 training rows, from `scripts/multiseed_linear.py`):
 
 - Mean slope: 2.0007, sd: 0.0279
 - Mean intercept: 4.9945, sd: 0.1610
@@ -130,7 +132,7 @@ Logistic regression evaluation (2,000 rows, seed 42, 75/25 split unless noted):
 - Mean |SHAP|: x 2.62, noise 0.20. The noise share falls as trees get shallower: 0.039 at depth 1, 0.071 at depth 3.
 
 ### ARIMA (AR(1), planted phi 0.7, 300 steps, 250 train):
-- Fitted phi 0.6903. 50-step RMSE: ARIMA 1.0547 against 1.0863 for the training-mean baseline.
+- Fitted phi 0.6903. RMSE over a 50-step forecast of the 50 held-out values: ARIMA 1.0547 against 1.0863 for the training-mean baseline.
 
 ### PyTorch (one-layer logistic model, standardized x):
 - Slope 0.9788 and intercept -4.8965 from both PyTorch and scikit-learn.
