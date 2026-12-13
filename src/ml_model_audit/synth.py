@@ -114,3 +114,19 @@ def generate_clusters(
     true_label = rng.integers(0, k, size=n_rows)
     X = centers[true_label] + rng.normal(0.0, std, size=(n_rows, 2))
     return X, true_label
+
+
+PLANTED_AR_PHI = 0.7
+SERIES_NOISE_STD = 1.0
+
+
+def generate_ar1(
+    seed=SEED, n_steps=300, phi=PLANTED_AR_PHI, noise_std=SERIES_NOISE_STD
+):
+    rng = np.random.default_rng(seed)
+    eps = rng.normal(0.0, noise_std, size=n_steps)
+    y = np.zeros(n_steps)
+    y[0] = eps[0]
+    for t in range(1, n_steps):
+        y[t] = phi * y[t - 1] + eps[t]
+    return y
