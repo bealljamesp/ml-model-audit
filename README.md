@@ -17,6 +17,14 @@
 9. PyTorch compared to scikit-learn.
 10. Docker image for reproducibility.
 11. Kubernetes manifests (validated, not deployed to a cluster).
+12. Regularization: ridge and lasso versions of linear and logistic regression, compared with the unregularized fit against the planted coefficients. Strength is chosen by cross-validation. Lasso should zero out the planted noise coefficients.
+13. Multicollinearity: variance inflation factors on synthetic features with a planted correlation. Show how the correlation inflates standard errors, then fix it by dropping or combining features.
+14. Class imbalance: a rare-event outcome with a known base rate. Compare class weights, resampling, and threshold choice on precision, recall, and calibration.
+15. Bootstrap intervals: percentile bootstrap for coefficients and AUC. Check how often the intervals cover the planted values across seeds.
+16. Missing data: inject missingness at known rates under three mechanisms (MCAR, MAR, MNAR) in the generator. Compare complete-case analysis, mean imputation, and iterative imputation against the planted parameters. Because the mechanism is known, each method's bias can be measured.
+17. Survival analysis: synthetic time-to-event data with a planted hazard and censoring. Kaplan-Meier curves and a Cox proportional hazards model, checked against the planted hazard ratio.
+18. EWMA: exponentially weighted moving average on a series with planted level shifts. Compare with a rolling-window mean, and test it as a drift signal.
+19. GARCH(1,1) (optional, only if targeting market-risk roles): fit to a series with planted volatility clustering and check the recovered parameters.
 
 
 ## Status
@@ -36,6 +44,14 @@ Each item is marked built, partial, or not started. An item goes on a resume onl
 | 9 | PyTorch model vs. scikit-learn baseline | Built and tested (coefficients match to four decimals) |
 | 10 | Docker reproducibility | Built and tested (pinned requirements; tests and PyTorch script run in the container) |
 | 11 | Kubernetes manifests | Built (YAML validated offline; not deployed; not checked against the schema) |
+| 12 | Ridge and lasso regularization | Not started (note: C tuning in item 4 already varies L2 strength) |
+| 13 | Variance inflation factors and collinearity | Not started |
+| 14 | Class imbalance handling | Not started |
+| 15 | Bootstrap confidence intervals | Not started |
+| 16 | Missing data under MCAR, MAR, MNAR | Not started |
+| 17 | Survival analysis (Kaplan-Meier, Cox) | Not started |
+| 18 | EWMA smoothing and drift signal | Not started |
+| 19 | GARCH(1,1) (optional) | Not started |
 
 Decision trees and gradient boosting appear only inside the SHAP work.
 
