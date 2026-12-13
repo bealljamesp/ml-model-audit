@@ -31,7 +31,7 @@ Each item is marked built, partial, or not started. An item goes on a resume onl
 | 2 | Synthetic generator, ground-truth file, reproducibility tests | Built (recovery checked across 1,000 seeds) |
 | 3 | Linear and logistic regression models (scikit-learn) | Built and tested | 
 | 4 | Evaluation: CV, ROC/AUC, precision/recall, calibration, tuning | Built and tested (tuning shows no difference for C of 0.1 or more) |
-| 5 | Unsupervised: k-means, DBSCAN, Isolation Forest, hierarchical, PCA | Built and tested |
+| 5 | Unsupervised: k-means, hierarchical, DBSCAN, PCA, Isolation Forest | Built and tested (k chosen by silhouette; methods compared on planted clusters) |
 | 6 | SHAP explainability | not started |
 | 7 | ARIMA time series forecasting | not started |
 | 8 | LLM / RAG module (fake-model tests) | not started |
@@ -95,3 +95,11 @@ Logistic regression evaluation (2,000 rows, seed 42, 75/25 split unless noted):
 - Log loss: model 0.3013, oracle 0.3011. Calibration bins are close to predicted = observed.
 - 5-fold cross-validation: AUC mean 0.9379 (sd 0.0049); log loss mean 0.3192 (sd 0.0124).
 - Tuning C over 0.01 to infinity: C = 0.01 is worse (log loss 0.3305); C of 0.1 or more is identical (0.3253). Held-out test log loss 0.3013.
+
+### Unsupervised learning (synthetic clusters, planted centers (0,0), (5,5), (0,6), 200 rows, seed 42):
+- k-means, k = 3: adjusted Rand index 1.0; fitted centers within 0.19 of the planted centers.
+- Choosing k: silhouette peaks at k = 3 (0.679); inertia drops sharply up to k = 3 and flattens after.
+- DBSCAN (eps 1.0, min_samples 5): 3 clusters, 10 noise points, adjusted Rand index 1.0 on non-noise points. The noise points are the tails, 2.2 to 3.5 from the nearest center.
+- Isolation Forest (contamination 0.05): flags 10 points, 7 shared with DBSCAN noise; the five most anomalous points are all DBSCAN noise.
+- Hierarchical, k = 3: ward 0.9694, average 0.9856, complete 0.9856, single 0.5012 (single chains through bridge points).
+- PCA on two signal columns plus three noise columns: the first two components explain 0.998 of the variance.
