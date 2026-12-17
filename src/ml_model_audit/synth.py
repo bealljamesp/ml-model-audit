@@ -4,6 +4,9 @@ Fixed random seed for reproducibility.
 Effects will be recorded in data/ground_truth.json
 """
 
+import json
+from pathlib import Path
+
 import numpy as np
 
 # fixed random seed
@@ -27,6 +30,8 @@ PLANTED_LOGIT_SLOPE = 1.0
 
 # noise: random scatter for y. NOISE_STD controls the standard deviation of the noise
 NOISE_STD = 1.0
+
+"""generate synthetic data with a planted linear effect and added noise"""
 
 
 def generate(
@@ -67,11 +72,7 @@ def generate_binary(
     return x, p, y
 
 
-import json
-from pathlib import Path
-
-
-def ground_truth(
+def ground_truth_linear(
     seed=SEED,
     n_rows=N_ROWS,
     x_low=X_LOW,
@@ -91,14 +92,6 @@ def ground_truth(
         "noise_std": noise_std,
         "numpy_version": np.__version__,
     }
-
-
-def write_ground_truth(file_path="data/ground_truth.json"):
-    """save the ground truth dictionary to a JSON file"""
-    file_path = Path(file_path)
-    file_path.parent.mkdir(parents=True, exist_ok=True)
-    file_path.write_text(json.dumps(ground_truth(), indent=4))
-    return file_path
 
 
 PLANTED_CENTERS = [(0.0, 0.0), (5.0, 5.0), (0.0, 6.0)]
@@ -130,3 +123,57 @@ def generate_ar1(
     for t in range(1, n_steps):
         y[t] = phi * y[t - 1] + eps[t]
     return y
+
+
+"""Generate synthetic data with multiple planted coefficients and noise features"""
+PLANTED_MULTI_COEFS = [2.0, -1.0, 0.5, 3.0, -2.0]
+N_NOISE_FEATURES = 5
+MULTI_INTERCEPT = 5.0
+MULTI_NOISE_STD = 1.0
+
+
+def generate_multi(
+    seed=SEED,
+    n_rows=N_ROWS,
+    planted_coefs=PLANTED_MULTI_COEFS,
+    n_noise_features=N_NOISE_FEATURES,
+    intercept=MULTI_INTERCEPT,
+    noise_std=MULTI_NOISE_STD,
+):
+    """return X with standard normal real and noise features, and y with planted linear effects"""
+    rng = np.random.default_rng(seed)
+    n_features = len(planted_coefs) + n_noise_features
+    X = rng.normal(0.0, 1.0, size=(n_rows, n_features))
+    y = X[:, : len(planted_coefs)] @ np.asarray(planted_coefs) + intercept
+    y += rng.normal(0.0, noise_std, size=n_rows)
+    return X, y
+
+
+def ground_truth_multi(
+    seed=SEED,
+    n_rows=N_ROWS,
+    planted_coefs=PLANTED_MULTI_COEFS,
+    n_noise_features=N_NOISE_FEATURES,
+    intercept=MULTI_INTERCEPT,
+    noise_std=MULTI_NOISE_STD,
+):
+    """return the ground truth dictionary for the multi-feature generator"""
+    return {
+        "seed": seed,
+        "n_rows": n_rows,
+        "feature_distribution": "standard normal",
+        "planted_coefs": list(planted_coefs),
+        "n_noise_features": n_noise_features,
+        "planted_intercept": intercept,
+        "noise_std": noise_std,
+        "numpy_version": np.__version__,
+    }
+
+
+def write_ground_truth(file_path="data/ground_truth.json"):
+    """save the ground truth dictionaries for each generator to one JSON file"""
+    file_path = Path(file_path)
+    file_path.parent.mkdir(parents=True, exist_ok=True)
+    truth = {"linear": ground_truth_linear(), "multi": ground_truth_multi()}
+    file_path.write_text(json.dumps(truth, indent=4))
+    return file_path
