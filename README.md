@@ -19,7 +19,7 @@
 9. PyTorch compared to scikit-learn.
 10. Docker image for reproducibility.
 11. Kubernetes manifests (YAML checked offline, not deployed to a cluster).
-12. Regularization: ridge and lasso versions of linear regression on a synthetic dataset with 5 real features and 5 pure-noise features. The planted coefficients (and the zero noise coefficients) are recorded in `data/ground_truth.json`. Compare the unregularized, ridge, and lasso fits against the planted coefficients. Strength is chosen by cross-validation. Lasso should set the noise coefficients to zero. The logistic version is deferred.
+12. Regularization: ridge and lasso versions of linear regression on a synthetic dataset with 5 real features and 5 pure-noise features, all drawn from a standard normal distribution. The planted coefficients (and the zero noise coefficients) will be recorded in `data/ground_truth.json`. Compare the unregularized, ridge, and lasso fits against the planted coefficients. Strength is chosen by cross-validation. Lasso should set the noise coefficients to zero. The logistic version is deferred.
 13. Multicollinearity: variance inflation factors on synthetic features with a planted correlation. Show how the correlation inflates standard errors, then fix it by dropping or combining features.
 14. Class imbalance: a rare-event outcome with a known base rate. Compare class weights, resampling, and threshold choice on precision, recall, and calibration.
 15. Bootstrap intervals: percentile bootstrap for coefficients and AUC. Check how often the intervals cover the planted values across seeds.

@@ -1,6 +1,14 @@
+import json
+
 import numpy as np
 
-from ml_model_audit.synth import PLANTED_INTERCEPT, PLANTED_SLOPE, generate
+from ml_model_audit.synth import (
+    PLANTED_INTERCEPT,
+    PLANTED_SLOPE,
+    generate,
+    ground_truth_linear,
+    write_ground_truth,
+)
 
 
 def test_same_seed_gives_same_data():
@@ -17,19 +25,14 @@ def test_recovers_planted_effect_within_tolerance():
     assert abs(intercept - PLANTED_INTERCEPT) < 0.5
 
 
-import json
-
-from ml_model_audit.synth import ground_truth, write_ground_truth
-
-
 def test_ground_truth_records_planted_values(tmp_path):
     file_path = write_ground_truth(tmp_path / "ground_truth.json")
     record = json.loads(file_path.read_text())
-    assert record["planted_slope"] == PLANTED_SLOPE
-    assert record["seed"] == 42
+    assert record["linear"]["planted_slope"] == PLANTED_SLOPE
+    assert record["linear"]["seed"] == 42
 
 
 def test_ground_truth_matches_non_default_arguments():
     x, _ = generate(n_rows=50)
-    record = ground_truth(n_rows=50)
+    record = ground_truth_linear(n_rows=50)
     assert len(x) == record["n_rows"] == 50
