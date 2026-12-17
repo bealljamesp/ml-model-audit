@@ -233,3 +233,7 @@ data/processed/
 *.docx
 *.xlsx
 *.pptx
+
+# notebooks 
+*.ipynb
+notebooks/checkpoints
