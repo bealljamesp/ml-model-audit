@@ -177,3 +177,53 @@ def write_ground_truth(file_path="data/ground_truth.json"):
     truth = {"linear": ground_truth_linear(), "multi": ground_truth_multi()}
     file_path.write_text(json.dumps(truth, indent=4))
     return file_path
+
+
+# correlated-feature generator for the collinearity work
+CORR_RHO = 0.9
+CORR_COEFS = [2.0, 1.0]
+CORR_INTERCEPT = 5.0
+CORR_NOISE_STD = 1.0
+
+
+def generate_correlated(
+    seed=SEED,
+    n_rows=N_ROWS,
+    rho=CORR_RHO,
+    planted_coefs=CORR_COEFS,
+    intercept=CORR_INTERCEPT,
+    noise_std=CORR_NOISE_STD,
+):
+    """return X with standard normal features correlated at rho, and y with planted linear effects"""
+    rng = np.random.default_rng(seed)
+    n_features = len(planted_coefs)
+    cov = np.eye(n_features)
+    for i in range(n_features):
+        for j in range(n_features):
+            if i != j:
+                cov[i, j] = rho
+    X = rng.multivariate_normal(np.zeros(n_features), cov, size=n_rows)
+    y = X @ np.asarray(planted_coefs) + intercept
+    y += rng.normal(0.0, noise_std, size=n_rows)
+    return X, y
+
+
+def ground_truth_corr(
+    seed=SEED,
+    n_rows=N_ROWS,
+    rho=CORR_RHO,
+    planted_coefs=CORR_COEFS,
+    intercept=CORR_INTERCEPT,
+    noise_std=CORR_NOISE_STD,
+):
+    """return the ground truth dictionary for the correlated-feature generator"""
+    return {
+        "seed": seed,
+        "n_rows": n_rows,
+        "feature_distribution": "correlated normal",
+        "rho": rho,
+        "planted_coefs": list(planted_coefs),
+        "planted_intercept": intercept,
+        "noise_std": noise_std,
+        "numpy_version": np.__version__,
+    }
