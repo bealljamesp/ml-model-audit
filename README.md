@@ -51,7 +51,7 @@ Each item is marked built, partial, or not started. An item goes on a resume onl
 | 11 | Kubernetes manifests | Built (YAML checked offline; not deployed; not checked against the Kubernetes schema) |
 | 12 | Ridge and lasso regularization | Built and tested |
 | 13 | Variance inflation factors and collinearity | Built and tested (VIF, standard-error comparison, drop-or-combine fix) |
-| 14 | Class imbalance handling | Partial (script and results built; tests pending) |
+| 14 | Class imbalance handling | Built and tested (plain, class-weighted, and resampled models; calibration, precision, recall across 100 seeds) |
 | 15 | Bootstrap confidence intervals | Not started |
 | 16 | Missing data under MCAR, MAR, MNAR | Not started |
 | 17 | Survival analysis (Kaplan-Meier, Cox) | Not started |
