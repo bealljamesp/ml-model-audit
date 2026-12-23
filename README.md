@@ -21,7 +21,7 @@
 11. Kubernetes manifests (YAML checked offline, not deployed to a cluster).
 12. Regularization: ridge and lasso versions of linear regression on a synthetic dataset with 5 real features and 5 pure-noise features, all drawn from a standard normal distribution. The planted coefficients (and the zero noise coefficients) are recorded in `data/ground_truth.json`. Compare the unregularized, ridge, and lasso fits against the planted coefficients. Strength is chosen by cross-validation. Lasso should lower or zero the noise coefficients depending on the chosen alpha.  
 13. Multicollinearity: two real features correlated at 0.9, with planted coefficients 2.0 and 1.0 (`generate_correlated` in `synth.py`). Measure each feature's variance inflation factor (VIF) by regressing it on the other, then compare standard errors with and without the correlation. Fix the problem by dropping one feature or combining them, and compare the standard errors again.
-14. Class imbalance: a rare-event outcome with a known base rate. Compare class weights, resampling, and threshold choice on precision, recall, and calibration.
+14. Class imbalance: a rare-event outcome with a planted base rate of about 5% (logit intercept -10.45). Compare plain logistic regression, class weights, and resampling, each evaluated at 0.5 and at a threshold set on training data to reach 80% recall. Report calibration, precision, and recall across 100 seeds.
 15. Bootstrap intervals: percentile bootstrap for coefficients and AUC. Check how often the intervals cover the planted values across seeds.
 16. Survival analysis: synthetic time-to-event data with a planted hazard and censoring. Kaplan-Meier curves and a Cox proportional hazards model, checked against the planted hazard ratio.
 
@@ -51,7 +51,7 @@ Each item is marked built, partial, or not started. An item goes on a resume onl
 | 11 | Kubernetes manifests | Built (YAML checked offline; not deployed; not checked against the Kubernetes schema) |
 | 12 | Ridge and lasso regularization | Built and tested |
 | 13 | Variance inflation factors and collinearity | Built and tested (VIF, standard-error comparison, drop-or-combine fix) |
-| 14 | Class imbalance handling | Not started |
+| 14 | Class imbalance handling | Partial (script and results built; tests pending) |
 | 15 | Bootstrap confidence intervals | Not started |
 | 16 | Missing data under MCAR, MAR, MNAR | Not started |
 | 17 | Survival analysis (Kaplan-Meier, Cox) | Not started |
@@ -162,7 +162,7 @@ LassoCV (alpha 0.0047):        0 / 1
 Lasso log space (alpha 0.0043): 0 / 1
 ```
 
-### Multicollinearity (two correlated features, ρ = 0.9, n = 200, seed 42)
+### 13. Multicollinearity (two correlated features, ρ = 0.9, n = 200, seed 42)
 
 - Regressing x₁ on x₂ gives R² = 0.835, so VIF = 1 / (1 − 0.835) = 6.06. The theoretical value is R² = ρ² = 0.81, VIF = 5.26; the gap is sampling noise.
 - Standard errors with the correlation are about 2.3 to 2.5 times the uncorrelated case, matching √VIF.
@@ -182,3 +182,19 @@ Fix comparison (same data):
 | Both features, x₁ | 2.128 | 0.179 | 2.0 | unbiased, wide SE |
 | Drop x₂, x₁ | 2.922 | 0.077 | 2.0 | smaller SE, biased upward (≈ 2.9 expected) |
 | Combined z = (x₁ + x₂)/2 | 3.034 | 0.077 | 3.0 (sum) | unbiased for the joint effect, cannot split it |
+
+
+### Class imbalance (rare events)
+
+Setup: 2,000 rows per seed for seeds 0 to 99, planted logit intercept -10.45. The population base rate is 4.9%, and the sample rate averages about 5%. The data use a 75/25 split with random_state 42. Each method is evaluated at 0.5, and at a threshold set on training scores to reach 80% recall. Values are mean (population SD) across seeds. Source: `scripts/class_imbalance_compare.py`.
+
+| Method | Calibration ratio | Precision at 0.5 | Recall at 0.5 | Precision at 80% recall | Recall at 80% recall |
+|---|---|---|---|---|---|
+| Plain logistic | 1.00 (0.09) | 0.000 (0.000) | 0.000 (0.000) | 0.215 (0.047) | 0.789 (0.104) |
+| Class weights | 5.26 (0.46) | 0.177 (0.035) | 0.888 (0.072) | 0.215 (0.047) | 0.789 (0.104) |
+| Resampling | 5.24 (0.47) | 0.178 (0.036) | 0.889 (0.072) | 0.215 (0.047) | 0.789 (0.104) |
+
+- The plain model is calibrated on average, but it flags no rows at 0.5. Its precision there is undefined, and the script reports it as 0.
+- Class weights and resampling inflate the predicted probabilities about five times. Their default threshold works only because of that inflation.
+- At a matched recall, all three methods give the same precision and recall. With one feature, the methods rank rows the same way, so they differ only in calibration and where the threshold falls.
+- The 80% target is met on average, but the spread across seeds is wide. Recall varies by about 0.10, because each test set has only about 23 positives.
