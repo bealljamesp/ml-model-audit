@@ -20,7 +20,7 @@
 10. Docker image for reproducibility.
 11. Kubernetes manifests (YAML checked offline, not deployed to a cluster).
 12. Regularization: ridge and lasso versions of linear regression on a synthetic dataset with 5 real features and 5 pure-noise features, all drawn from a standard normal distribution. The planted coefficients (and the zero noise coefficients) are recorded in `data/ground_truth.json`. Compare the unregularized, ridge, and lasso fits against the planted coefficients. Strength is chosen by cross-validation. Lasso should lower or zero the noise coefficients depending on the chosen alpha.  
-13. Multicollinearity: variance inflation factors on synthetic features with a planted correlation. Show how the correlation inflates standard errors, then fix it by dropping or combining features.
+13. Multicollinearity: two real features correlated at 0.9, with planted coefficients 2.0 and 1.0 (`generate_correlated` in `synth.py`). Measure each feature's variance inflation factor (VIF) by regressing it on the other, then compare standard errors with and without the correlation. Fix the problem by dropping one feature or combining them, and compare the standard errors again.
 14. Class imbalance: a rare-event outcome with a known base rate. Compare class weights, resampling, and threshold choice on precision, recall, and calibration.
 15. Bootstrap intervals: percentile bootstrap for coefficients and AUC. Check how often the intervals cover the planted values across seeds.
 16. Survival analysis: synthetic time-to-event data with a planted hazard and censoring. Kaplan-Meier curves and a Cox proportional hazards model, checked against the planted hazard ratio.
@@ -50,7 +50,7 @@ Each item is marked built, partial, or not started. An item goes on a resume onl
 | 10 | Docker reproducibility | Built and tested (pinned requirements; tests and PyTorch script run in the container) |
 | 11 | Kubernetes manifests | Built (YAML checked offline; not deployed; not checked against the Kubernetes schema) |
 | 12 | Ridge and lasso regularization | Built and tested |
-| 13 | Variance inflation factors and collinearity | Started |
+| 13 | Variance inflation factors and collinearity | Built and tested (VIF, standard-error comparison, drop-or-combine fix) |
 | 14 | Class imbalance handling | Not started |
 | 15 | Bootstrap confidence intervals | Not started |
 | 16 | Missing data under MCAR, MAR, MNAR | Not started |
@@ -161,3 +161,24 @@ Lasso (alpha 1.0):             2 / 5
 LassoCV (alpha 0.0047):        0 / 1
 Lasso log space (alpha 0.0043): 0 / 1
 ```
+
+### Multicollinearity (two correlated features, ρ = 0.9, n = 200, seed 42)
+
+- Regressing x₁ on x₂ gives R² = 0.835, so VIF = 1 / (1 − 0.835) = 6.06. The theoretical value is R² = ρ² = 0.81, VIF = 5.26; the gap is sampling noise.
+- Standard errors with the correlation are about 2.3 to 2.5 times the uncorrelated case, matching √VIF.
+
+| Model | b₁ (planted 2.0) | SE | b₂ (planted 1.0) | SE |
+|---|---|---|---|---|
+| ρ = 0.9 | 2.128 | 0.179 | 0.890 | 0.183 |
+| ρ = 0.0 | 1.982 | 0.073 | 0.947 | 0.079 |
+
+- With the correlation, both estimates stay within one standard error of the planted values. The loss is in precision, not bias.
+- The two datasets share the same random draws, so the intercept (4.931) is identical in both.
+
+Fix comparison (same data):
+
+| Model | Estimate | SE | Planted | Comment |
+|---|---|---|---|---|
+| Both features, x₁ | 2.128 | 0.179 | 2.0 | unbiased, wide SE |
+| Drop x₂, x₁ | 2.922 | 0.077 | 2.0 | smaller SE, biased upward (≈ 2.9 expected) |
+| Combined z = (x₁ + x₂)/2 | 3.034 | 0.077 | 3.0 (sum) | unbiased for the joint effect, cannot split it |
