@@ -50,7 +50,7 @@ Each item is marked built, partial, or not started. An item goes on a resume onl
 | 10 | Docker reproducibility | Built and tested (pinned requirements; tests and PyTorch script run in the container) |
 | 11 | Kubernetes manifests | Built (YAML checked offline; not deployed; not checked against the Kubernetes schema) |
 | 12 | Ridge and lasso regularization | Built and tested |
-| 13 | Variance inflation factors and collinearity | Not started |
+| 13 | Variance inflation factors and collinearity | Started |
 | 14 | Class imbalance handling | Not started |
 | 15 | Bootstrap confidence intervals | Not started |
 | 16 | Missing data under MCAR, MAR, MNAR | Not started |
