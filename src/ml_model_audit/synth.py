@@ -226,6 +226,24 @@ def ground_truth_correlated(
     }
 
 
+CLASS_IMBALANCE_LOGIT_INTERCEPT = -10.45
+CLASS_IMBALANCE_N_ROWS = 2000
+
+
+def ground_truth_class_imbalance(
+    seed=SEED,
+    n_rows=CLASS_IMBALANCE_N_ROWS,
+    logit_intercept=CLASS_IMBALANCE_LOGIT_INTERCEPT,
+):
+    """return the ground truth dictionary for the class-imbalance generator"""
+    return {
+        "seed": seed,
+        "n_rows": n_rows,
+        "logit_intercept": logit_intercept,
+        "numpy_version": np.__version__,
+    }
+
+
 def write_ground_truth(file_path="data/ground_truth.json"):
     """save the ground truth dictionaries for each generator to one JSON file"""
     file_path = Path(file_path)
@@ -234,6 +252,7 @@ def write_ground_truth(file_path="data/ground_truth.json"):
         "linear": ground_truth_linear(),
         "multi": ground_truth_multi(),
         "correlated": ground_truth_correlated(),
+        "class_imbalance": ground_truth_class_imbalance(),
     }
     file_path.write_text(json.dumps(truth, indent=4))
     return file_path
