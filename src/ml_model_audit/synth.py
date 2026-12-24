@@ -162,6 +162,21 @@ def generate_correlated(
     return X, y
 
 
+def apply_missing(X, y, mechanism, seed=SEED, rate=0.3):
+    rng = np.random.default_rng(seed)
+    if mechanism == "mcar":
+        missing = rng.random(len(y)) < rate
+    elif mechanism == "mar":
+        missing = X[:, 1] > np.quantile(X[:, 1], 1 - rate)
+    elif mechanism == "mnar":
+        missing = y > np.quantile(y, 1 - rate)
+    else:
+        raise ValueError(f"unknown mechanism: {mechanism}")
+    y_obs = y.astype(float).copy()
+    y_obs[missing] = np.nan
+    return y_obs
+
+
 def ground_truth_linear(
     seed=SEED,
     n_rows=N_ROWS,
