@@ -54,7 +54,7 @@ Each item is marked built, partial, or not started. An item goes on a resume onl
 | 13 | Variance inflation factors and collinearity | Built and tested (VIF, standard-error comparison, drop-or-combine fix) |
 | 14 | Class imbalance handling | Built and tested (plain, class-weighted, and resampled models; calibration, precision, recall across 100 seeds) |
 | 15 | Bootstrap confidence intervals | Built and tested |
-| 16 | Missing data under MCAR, MAR, MNAR | Not started |
+| 16 | Missing data under MCAR, MAR, MNAR | Built and tested |
 | 17 | Survival analysis (Kaplan-Meier, Cox) | Not started |
 | 18 | EWMA smoothing and drift signal | Not started |
 | 19 | GARCH(1,1) (optional) | Not started |
@@ -215,3 +215,18 @@ Setup: 2,000 rows per seed for seeds 0 to 99, planted logit intercept -10.45. Th
 | 500 | AUC | 0.952 | 0.040 |
 
 -   At 200 rows, the slope and intercept intervals under-cover, with coverage about 4 standard errors below 0.95. At 500 rows, all three targets are within about 1.6 standard errors of 0.95, so the intervals are close to correctly calibrated. The slope is the one result that could still be slightly low. With 1,000 seeds, the standard error of a coverage rate is about 0.007. An earlier 200-seed run gave lower coverage (0.89 for the slope), which shows how noisy coverage estimates from few seeds can be. An earlier version of the AUC check used the sample's own AUC as its target and returned 100% coverage, so it couldn't fail. The population AUC replaced it.
+
+
+### Missing Data
+
+-   `scripts/missing_data.py` generates correlated features (ρ = 0.9, planted slopes 2.0 on `x1` and 1.0 on `x2`), sets 30% of `y` to missing under each mechanism, and fits complete-case regressions with and without `x2`. Bias is the mean slope across 1,000 seeds minus 2.0.
+
+| Mechanism | x1 only bias | x1 + x2 bias |
+|---|---|---|
+| MCAR | 0.900 | 0.001 |
+| MAR | 0.755 | -0.000 |
+| MNAR | 0.575 | -0.197 |
+
+-   Under MCAR, complete-case regression is unbiased once the omitted variable is included. The `x1`-only bias of 0.9 is the omitted-variable effect, 0.9 × 1.0, not a missing-data effect.
+-   Under MAR, including `x2` removes the bias, as expected. The `x1`-only value is smaller than under MCAR because selecting on `x2` shrinks its spread in the sample.
+-   Under MNAR, both models are biased. Dropping rows where `y` is high pulls the slope down even with `x2` in the model.
