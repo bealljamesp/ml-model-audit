@@ -32,6 +32,7 @@ Optional:
 19. GARCH(1,1) (optional, only if targeting market-risk roles): fit to a series with planted volatility clustering and check the recovered parameters.
 
 
+
 ## Status
 
 Each item is marked built, partial, or not started. An item goes on a resume only when its code runs and its tests pass.
@@ -52,7 +53,7 @@ Each item is marked built, partial, or not started. An item goes on a resume onl
 | 12 | Ridge and lasso regularization | Built and tested |
 | 13 | Variance inflation factors and collinearity | Built and tested (VIF, standard-error comparison, drop-or-combine fix) |
 | 14 | Class imbalance handling | Built and tested (plain, class-weighted, and resampled models; calibration, precision, recall across 100 seeds) |
-| 15 | Bootstrap confidence intervals | Not started |
+| 15 | Bootstrap confidence intervals | Built and tested |
 | 16 | Missing data under MCAR, MAR, MNAR | Not started |
 | 17 | Survival analysis (Kaplan-Meier, Cox) | Not started |
 | 18 | EWMA smoothing and drift signal | Not started |
@@ -198,3 +199,19 @@ Setup: 2,000 rows per seed for seeds 0 to 99, planted logit intercept -10.45. Th
 - Class weights and resampling inflate the predicted probabilities about five times. Their default threshold works only because of that inflation.
 - At a matched recall, all three methods give the same precision and recall. With one feature, the methods rank rows the same way, so they differ only in calibration and where the threshold falls.
 - The 80% target is met on average, but the spread across seeds is wide. Recall varies by about 0.10, because each test set has only about 23 positives.
+
+
+### Bootstrap Confidence Intervals 
+-   `scripts/bootstrap_intervals.py` fits a logistic regression on synthetic data with planted slope 1.0 and intercept -5.0. For each of 1,000 seeds, it bootstraps the sample 500 times and builds 95% percentile intervals for the slope, intercept, and AUC. Coverage is the share of seeds whose interval contains the planted value. The AUC target is the population AUC, 0.937, computed from 1,000,000 rows.
+-   Possible refactor: pass the data in as arguments, so the bootstrap code works on any dataset and the script decides where the data comes from.
+
+| Rows per seed | Target | Coverage | Mean width |
+|---|---|---|---|
+| 200 | slope | 0.923 | 0.597 |
+| 200 | intercept | 0.920 | 3.129 |
+| 200 | AUC | 0.938 | 0.063 |
+| 500 | slope | 0.939 | 0.348 |
+| 500 | intercept | 0.947 | 1.827 |
+| 500 | AUC | 0.952 | 0.040 |
+
+-   At 200 rows, the slope and intercept intervals under-cover, with coverage about 4 standard errors below 0.95. At 500 rows, all three targets are within about 1.6 standard errors of 0.95, so the intervals are close to correctly calibrated. The slope is the one result that could still be slightly low. With 1,000 seeds, the standard error of a coverage rate is about 0.007. An earlier 200-seed run gave lower coverage (0.89 for the slope), which shows how noisy coverage estimates from few seeds can be. An earlier version of the AUC check used the sample's own AUC as its target and returned 100% coverage, so it couldn't fail. The population AUC replaced it.
